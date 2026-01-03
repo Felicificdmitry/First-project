@@ -3,43 +3,39 @@ import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
+import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
 
 @Configuration
 @EnableWebSecurity
 public class SecurityConfig {
-
-    private final com.Blog.Blog.service.CustomUserDetailsService customUserDetailsService;
-
-    // Внедряем наш сервис через конструктор
-    public SecurityConfig(com.Blog.Blog.service.CustomUserDetailsService customUserDetailsService) {
-        this.customUserDetailsService = customUserDetailsService;
-    }
-
+    // основная система доступа
     @Bean
-    public SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
-        http
-                .authorizeHttpRequests((authz) -> authz
-                        // Разрешаем доступ к статическим ресурсам и страницам регистрации/логина всем
-                        .requestMatchers("/", "/about", "/blog", "/blog/{id}", "/blog/today", "/blog/popular").permitAll()
-                        // Страницы только для админов
-                        .requestMatchers("/blog/add", "/blog/{id}/edit", "/blog/{id}/remove").hasRole("ADMIN")
-                        // Все остальные страницы требуют аутентификации (любая роль)
+    public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
+        return http
+                // отключение сложной защиты
+                .csrf(csrf -> csrf.disable())
+                // говорим, что далее пойдет описание страниц
+                .authorizeHttpRequests(auth -> auth
+                // доступно для всех юзеров
+                .requestMatchers("/", "/about", "/blog", "/blog/{id}", "/blog/today", "/blog/popular", "/registration").permitAll()
+                .requestMatchers("/", "/about", "/blog", "/blog/{id}", "/blog/today", "/blog/popular", "/registration").hasAnyRole(UserRole.USER.name(), UserRole.ADMIN.name())
+                .requestMatchers("/blog/add", "/blog/{id}/edit", "/blog/{id}/remove").hasRole(UserRole.ADMIN.name())
                         .anyRequest().authenticated()
                 )
-                .formLogin((form) -> form
-                        .loginPage("/login") // Указываем свою страницу логина
-                        .permitAll() // Разрешаем всем доступ к странице логина
-                        .defaultSuccessUrl("/", true) // После успешного входа перенаправляем на главную
-                )
-                .logout((logout) -> logout
+                .formLogin(form -> form
+                        .loginPage("/login")
                         .permitAll()
-                        .logoutSuccessUrl("/login?logout") // После выхода перенаправляем на логин
                 )
-                // Говорим Security использовать нашу базу данных для аутентификации
-                .userDetailsService(customUserDetailsService);
+                .logout(logout -> logout.permitAll())
+                .build();
+    }
 
-        return http.build();
+// бин отвечает за шифровку паролей юзеров
+    @Bean
+    public PasswordEncoder passwordEncoder() {
+        return new BCryptPasswordEncoder();
     }
 
     // УДАЛИТЕ этот бин! Он больше не нужен, так как мы используем БД.

@@ -27,13 +27,4 @@ public class MainController {
     }
 
 
-    @Controller
-    public class LoginController {
-
-        @GetMapping("/login")
-        public String login() {
-            return "login"; // Возвращает login.html
-        }
-    }
-
 }

@@ -1,21 +1,24 @@
 package com.Blog.Blog.models;
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
+import com.Blog.Blog.security.UserRole;
+import jakarta.persistence.*;
 
 @Entity
+@Table(name = "users")
 public class User {
 
     @Id
     @GeneratedValue(strategy = GenerationType.AUTO)
+    @Column (name="id")
     private Long id;
+    @Column(name="username", unique = true, nullable = false, length = 20)
     private String username;
+    @Column(name="password", unique = true, nullable = false, length = 30)
     private String password;
-    private String role;
+    @Column(name="role", nullable = false)
+    private UserRole role;
 
-    public User(String username, String password, String role) {
+    public User(String username, String password, UserRole role) {
         this.username = username;
         this.password = password;
         this.role = role;
@@ -53,11 +56,11 @@ public class User {
 
 
 
-    public String getRole() {
+    public UserRole getRole() {
         return role;
     }
 
-    public void setRole(String role) {
+    public void setRole(UserRole role) {
         this.role = role;
     }
 
