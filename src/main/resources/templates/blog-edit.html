@@ -1,0 +1,24 @@
+<!DOCTYPE HTML>
+<html>
+<head>
+  <title>Редактирование статьи</title>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+  <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+
+
+<body class="body">
+<header th:insert="blocks/header :: header" class="container"></header>
+<div class="container mt-5 mb-5">
+  <h1>Редактирование статьи</h1>
+  <form th:each="el : ${post}" method="post" >
+    <input type="text" name="title" placeholder="Введите название статьи" class="form-control" th:value="${el.title}"><br>
+    <input type="text" name="anons" placeholder="Введите анонс" class="form-control" th:value="${el.anons}"><br>
+    <textarea name="full_text" placeholder="Введите текст" class="form-control" th:text="${el.full_text}"></textarea><br>
+    <button type="submit" class="btn btn-success">Обновить</button>
+  </form>
+</div>
+</div>
+<footer th:insert="blocks/footer :: footer"></footer>
+</body>
+</html>

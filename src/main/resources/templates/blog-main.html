@@ -1,0 +1,25 @@
+<!DOCTYPE HTML>
+<html>
+<head>
+    <title> Блог сайта</title>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+
+
+<body class="body">
+<header th:insert="blocks/header :: header" class="container"></header>
+<div class="container mt-5">
+    <h1>Блог сайта</h1>
+    <div th:each="el : ${posts}">
+        <div >
+            <img th:src="@{'/css/img/' + ${el.image_path}}" alt="картинка" style="width: 300px;">
+        </div>
+        <h3 th:text="${el.title}"></h3>
+        <p th:text="${el.anons}"></p>
+        <a  th:href="'/blog/' + ${el.id}" class="btn btn-warning">Подробнее</a>
+    </div>
+</div>
+<footer th:insert="blocks/footer :: footer"></footer>
+</body>
+</html>
