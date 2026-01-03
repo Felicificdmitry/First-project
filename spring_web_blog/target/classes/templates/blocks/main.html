@@ -1,0 +1,13 @@
+<div th:fragment="main">
+    <div class="container mt-5">
+        <h1>Блог сайта</h1>
+        <div th:each="el : ${posts}">
+            <div >
+                <img th:src="@{'/css/img/' + ${el.image_path}}" alt="картинка" style="width: 300px;">
+            </div>
+            <h3 th:text="${el.title}"></h3>
+            <p th:text="${el.anons}"></p>
+            <a  th:href="'/blog/' + ${el.id}" class="btn btn-warning">Подробнее</a>
+        </div>
+    </div>
+</div>

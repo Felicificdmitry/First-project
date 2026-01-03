@@ -1,0 +1,115 @@
+ <link rel="preconnect" href="https://fonts.googleapis.com">
+ <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+ <link href="https://fonts.googleapis.com/css2?family=Inria+Serif:wght@400;700&display=swap" rel="stylesheet">
+
+* {
+margin: 0;
+padding: 0;
+}
+
+a, a:visited, a:active {
+    color: #000000;
+    text-decoration: none;
+}
+
+a:active {
+    text-decoration: underline;
+    outline: none; /* убираем контур */
+}
+
+img{
+max-width: 100%;
+    text-decoration: underline;
+    outline: none; /* убираем контур */
+}
+
+.body{
+background: #dde2e3;
+margin: 0 auto;
+width: 1140px;
+margin-top: 15px;
+}
+
+.logo-box {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    width: 100%;
+}
+
+.logo {
+    position: absolute;
+    right: calc(50% + 180px); /* 100px - расстояние от текста */
+    height: 60px; /* подстройте под нужный размер */
+    width: auto;
+    margin-top: 25px; /* опускаем лого вниз */
+}
+
+.logo-text {
+    text-align: center;
+        font-family: "Inria Serif", serif;
+        font-weight: 700;
+        font-style: normal;
+        font-size: 60px;
+        text-decoration: underline;
+}
+
+.menu {
+  font-family: "Inria Serif", serif;
+  font-weight: 400;
+  font-style: normal;
+  font-size: 20px;
+  text-align: center;
+  margin-top: 20px;
+}
+
+ul{
+  list-style-type:  none;
+  border-bottom: 5px double #000;
+      margin: 0; /* убираем внешние отступы */
+      padding: 0; /* убираем внутренние отступы */
+}
+
+li{
+  display: inline-block;
+  padding: 10px;
+ }
+
+.search-container{
+display: flex;
+ align-items: start;
+ gap: 5px;
+}
+
+.loop {
+width: 15px;
+height: auto;
+}
+
+.search{
+width: 100px;
+height: 15px;
+}
+
+
+/* Стили для зеленой кнопки успех */
+.btn {
+background-color: #3477eb;
+color: white;
+border: 0.5px solid #3477eb;
+font-family: "Inria Serif", serif;
+border-radius: 3px;
+transition-property: background;
+transition-duration: 0.2s;
+transition: box-shadow 0.2s ease-in-out;
+
+}
+.btn:hover{
+background-color:#1754a3;
+  box-shadow: 0 0 0px 1px #1754a3;
+  border: 0.5px solid #1754a3;
+}
+.btn:active {
+    transform: translateY(1px);
+    }

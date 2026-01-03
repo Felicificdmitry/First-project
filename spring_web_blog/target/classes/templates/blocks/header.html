@@ -1,0 +1,32 @@
+<div th:fragment="header">
+    <div class="search-container">
+        <img  class="loop" th:src="@{/css/img/Loop.png}" alt="loop">
+        <input type="text" class="search">
+        <button class="btn btn-success">Поиск</button>
+
+            <button class="btn btn-success" style="margin-left: auto;">Регистрация</button>
+            <button class="btn btn-success">Войти</button>
+    </div>
+    <div class="logo-box">
+        <img class="logo" th:src="@{/css/img/Logo.png}" alt="Today's News">
+        <a  class="logo-text" th:href="@{/}">Today's News</a>
+    </div>
+
+
+
+
+        <div class="menu">
+            <nav>
+            <ul>
+                <li><a href="/">Главная</a></li>
+                <li><a href="/blog/today">Сегодня</a></li>
+                <li><a href="/blog">Блог</a></li>
+                <li><a href="/blog/popular">Популярное</a></li>
+                <li><a href="/about">О нас</a></li>
+                <li><a href="/blog/add">Добавить статью</a></li>
+            </ul>
+        </nav>
+        </div>
+        </div>
+    </div>
+</div>
